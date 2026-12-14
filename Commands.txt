@@ -1,0 +1,30 @@
+====================================================================
+WINDOWS PERFORMANCE & NETWORK OPTIMIZATION COMMANDS
+====================================================================
+
+--- 1. OPEN VISUAL PERFORMANCE SETTINGS (Run in Win + R) ---
+SystemPropertiesPerformance.exe
+
+
+--- 2. DISABLE TRANSPARENCY & ANIMATIONS (No Admin Needed) ---
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" /v EnableTransparency /t REG_DWORD /d 0 /f
+reg add "HKCU\Control Panel\Desktop" /v UserPreferencesMask /t REG_BINARY /d 9012038010000000 /f
+
+
+--- 3. CLEAN TEMPORARY FILES (No Admin Needed) ---
+del /q /f /s %TEMP%\*
+
+
+--- 4. ENABLE HIGH PERFORMANCE POWER MODE (Admin Recommended) ---
+powercfg -setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
+
+
+--- 5. RESET & REFRESH NETWORK CONNECTION (Admin Required) ---
+ipconfig /flushdns
+netsh int ip reset
+netsh winsock reset
+
+====================================================================
+NOTE: Log out or restart the computer after running these commands 
+for all visual and network changes to take full effect.
+====================================================================
